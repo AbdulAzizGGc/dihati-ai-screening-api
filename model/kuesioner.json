@@ -1,0 +1,155 @@
+{
+    "_catatan": "Kuesioner yang dipakai asisten. Teks = parafrase bahasa sederhana buatan tim (BELUM divalidasi psikolog); arah tiap butir sama dengan AQ-10 resmi bernomor sama, dicek tes. arah: setuju = bernilai 1 bila dijawab setuju.",
+    "pilihan": [
+        {
+            "nilai": "sangat_setuju",
+            "label": "Sangat setuju"
+        },
+        {
+            "nilai": "agak_setuju",
+            "label": "Agak setuju"
+        },
+        {
+            "nilai": "agak_tidak_setuju",
+            "label": "Agak tidak setuju"
+        },
+        {
+            "nilai": "sangat_tidak_setuju",
+            "label": "Sangat tidak setuju"
+        }
+    ],
+    "versi": {
+        "anak": {
+            "label": "Anak (4–11 tahun)",
+            "diisi_oleh": "orang tua",
+            "pertanyaan": [
+                {
+                    "no": 1,
+                    "arah": "setuju",
+                    "tanya": "Anak saya sering mendengar suara-suara kecil yang tidak disadari orang lain.",
+                    "contoh": "Misalnya bunyi jam dinding, dengung kipas, atau suara jauh di luar rumah."
+                },
+                {
+                    "no": 2,
+                    "arah": "tidak_setuju",
+                    "tanya": "Anak saya biasanya melihat sesuatu secara keseluruhan, bukan terpaku pada bagian kecilnya.",
+                    "contoh": "Misalnya melihat gambar mobil sebagai mobil, bukan hanya memperhatikan rodanya."
+                },
+                {
+                    "no": 3,
+                    "arah": "tidak_setuju",
+                    "tanya": "Saat berada dalam kelompok, anak saya mudah mengikuti beberapa obrolan sekaligus.",
+                    "contoh": "Misalnya saat kumpul keluarga, ia bisa menyimak dan ikut bicara dengan beberapa orang."
+                },
+                {
+                    "no": 4,
+                    "arah": "tidak_setuju",
+                    "tanya": "Anak saya mudah berpindah dari satu kegiatan ke kegiatan lain.",
+                    "contoh": "Misalnya berhenti bermain lalu makan, tanpa marah atau sangat kesulitan."
+                },
+                {
+                    "no": 5,
+                    "arah": "setuju",
+                    "tanya": "Anak saya bingung bagaimana melanjutkan obrolan dengan teman sebayanya.",
+                    "contoh": "Misalnya obrolan cepat berhenti karena ia tidak tahu harus menjawab atau bertanya apa."
+                },
+                {
+                    "no": 6,
+                    "arah": "tidak_setuju",
+                    "tanya": "Anak saya pandai berbasa-basi atau mengobrol santai dengan orang lain.",
+                    "contoh": "Misalnya menyapa, bertanya kabar, atau bercerita ringan dengan tetangga atau guru."
+                },
+                {
+                    "no": 7,
+                    "arah": "setuju",
+                    "tanya": "Saat mendengar cerita, anak saya sulit memahami apa yang dirasakan atau diinginkan tokohnya.",
+                    "contoh": "Misalnya tidak bisa menjawab \"kenapa tokoh itu sedih?\" atau \"dia mau apa?\"."
+                },
+                {
+                    "no": 8,
+                    "arah": "tidak_setuju",
+                    "tanya": "Waktu lebih kecil, anak saya senang bermain pura-pura bersama anak lain.",
+                    "contoh": "Misalnya main masak-masakan, dokter-dokteran, atau jual-jualan."
+                },
+                {
+                    "no": 9,
+                    "arah": "tidak_setuju",
+                    "tanya": "Anak saya mudah menebak perasaan atau pikiran orang hanya dari raut wajahnya.",
+                    "contoh": "Misalnya tahu ibunya sedang kesal atau senang tanpa diberi tahu."
+                },
+                {
+                    "no": 10,
+                    "arah": "setuju",
+                    "tanya": "Anak saya kesulitan mendapatkan teman baru.",
+                    "contoh": "Misalnya di sekolah atau lingkungan baru ia jarang bisa akrab dengan anak lain."
+                }
+            ]
+        },
+        "remaja": {
+            "label": "Remaja (12–15 tahun)",
+            "diisi_oleh": "orang tua",
+            "pertanyaan": [
+                {
+                    "no": 1,
+                    "arah": "setuju",
+                    "tanya": "Anak saya selalu memperhatikan pola atau keteraturan pada banyak hal.",
+                    "contoh": "Misalnya urutan angka, susunan benda, jadwal, atau pola pada gambar."
+                },
+                {
+                    "no": 2,
+                    "arah": "tidak_setuju",
+                    "tanya": "Anak saya biasanya melihat sesuatu secara keseluruhan, bukan terpaku pada bagian kecilnya.",
+                    "contoh": "Misalnya memahami inti cerita film, bukan hanya mengingat detail kecilnya."
+                },
+                {
+                    "no": 3,
+                    "arah": "tidak_setuju",
+                    "tanya": "Saat berada dalam kelompok, anak saya mudah mengikuti beberapa obrolan sekaligus.",
+                    "contoh": "Misalnya saat nongkrong dengan teman, ia bisa menyimak dan ikut bicara."
+                },
+                {
+                    "no": 4,
+                    "arah": "tidak_setuju",
+                    "tanya": "Bila sedang terganggu atau disela, anak saya bisa cepat kembali ke apa yang sedang dikerjakan.",
+                    "contoh": "Misalnya dipanggil saat belajar, lalu bisa langsung melanjutkan lagi."
+                },
+                {
+                    "no": 5,
+                    "arah": "setuju",
+                    "tanya": "Anak saya sering bingung bagaimana melanjutkan obrolan dengan teman sebayanya.",
+                    "contoh": "Misalnya obrolan cepat berhenti karena ia tidak tahu harus menanggapi apa."
+                },
+                {
+                    "no": 6,
+                    "arah": "tidak_setuju",
+                    "tanya": "Anak saya pandai berbasa-basi atau mengobrol santai dengan orang lain.",
+                    "contoh": "Misalnya menyapa, bertanya kabar, atau bercanda ringan dengan teman dan kerabat."
+                },
+                {
+                    "no": 7,
+                    "arah": "tidak_setuju",
+                    "tanya": "Waktu lebih kecil, anak saya senang bermain pura-pura bersama anak lain.",
+                    "contoh": "Misalnya main masak-masakan, dokter-dokteran, atau jual-jualan."
+                },
+                {
+                    "no": 8,
+                    "arah": "setuju",
+                    "tanya": "Anak saya sulit membayangkan bagaimana rasanya menjadi orang lain.",
+                    "contoh": "Misalnya sulit memahami perasaan temannya yang sedang diejek atau kehilangan."
+                },
+                {
+                    "no": 9,
+                    "arah": "tidak_setuju",
+                    "tanya": "Anak saya mudah menebak perasaan atau pikiran orang hanya dari raut wajahnya.",
+                    "contoh": "Misalnya tahu orang tuanya sedang kesal atau senang tanpa diberi tahu."
+                },
+                {
+                    "no": 10,
+                    "arah": "setuju",
+                    "tanya": "Anak saya kesulitan mendapatkan teman baru.",
+                    "contoh": "Misalnya di sekolah atau lingkungan baru ia jarang bisa akrab dengan teman."
+                }
+            ]
+        }
+    }
+}

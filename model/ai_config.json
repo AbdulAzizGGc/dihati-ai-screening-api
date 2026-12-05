@@ -1,0 +1,68 @@
+{
+  "id": "AD-13",
+  "name": "Konfigurasi AI Screening ASD",
+  "version": "v1.1",
+  "status": "siap uji - nilai keputusan masih usulan, menunggu persetujuan tim",
+  "model_file": "asd_xgb_model_v11.json",
+  "algorithm": "XGBClassifier, monotone_constraints +1 pada A1..A10",
+  "decision_method": "hibrida: hasil YES/NO dari aturan AQ-10 resmi (skor >= ambang), probabilitas XGBoost untuk tingkat risiko",
+  "feature_order": ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "Age", "Sex", "Jaundice", "Family_ASD"],
+  "encoding": {
+    "Sex": {"m": 1, "f": 0},
+    "Jaundice": {"yes": 1, "no": 0},
+    "Family_ASD": {"yes": 1, "no": 0}
+  },
+  "scope_age_years": {"min": 4, "max": 80},
+  "aq10_threshold": 6,
+  "aq10_threshold_source": "Formulir resmi AQ-10 (ARC Cambridge, NICE CG142): 'If the individual scores 6 or above, consider referring them for a specialist diagnostic assessment.'",
+  "risk_rules": {
+    "rule_NO": {"rendah": [0.0, 0.3], "sedang": [0.3, 1.0]},
+    "rule_YES": {"sedang": [0.0, 0.7], "tinggi": [0.7, 1.0]},
+    "note": "Tingkat risiko tidak pernah bertentangan dengan hasil."
+  },
+  "output_label": {
+    "YES": "Indikasi ASD - rujuk ke profesional",
+    "NO": "Tidak terindikasi"
+  },
+  "disclaimer": "Hasil screening bukan diagnosis. Wajib dikonfirmasi tenaga profesional.",
+  "require_consent": true,
+  "answer_options": ["sangat_setuju", "agak_setuju", "agak_tidak_setuju", "sangat_tidak_setuju"],
+  "scoring_keys": {
+    "anak": {
+      "label": "AQ-10 Child Version (diisi orang tua)",
+      "age_range": [4, 11],
+      "agree_scores_1": [1, 5, 7, 10],
+      "disagree_scores_1": [2, 3, 4, 6, 8, 9],
+      "verified": true,
+      "source": "https://bhh.psychiatry.ufl.edu/wordpress/files/2024/03/AQ10-Child.pdf"
+    },
+    "remaja": {
+      "label": "AQ-10 Adolescent Version (diisi orang tua)",
+      "age_range": [12, 15],
+      "agree_scores_1": [1, 5, 8, 10],
+      "disagree_scores_1": [2, 3, 4, 6, 7, 9],
+      "verified": true,
+      "source": "https://bhh.psychiatry.ufl.edu/wordpress/files/2024/03/AQ10-Adolescent.pdf"
+    },
+    "dewasa": {
+      "label": "AQ-10 Adult (diisi sendiri)",
+      "age_range": [16, 80],
+      "agree_scores_1": [1, 7, 8, 10],
+      "disagree_scores_1": [2, 3, 4, 5, 6, 9],
+      "verified": true,
+      "source": "https://bhh.psychiatry.ufl.edu/wordpress/files/2024/03/AQ10-Adult.pdf"
+    }
+  },
+  "data": {
+    "source": "Kaggle fabdelja/asd-screening-data-toddler-child-adoles-adult (combined)",
+    "relabel": "Class = skor A1..A10 >= 6 (aturan resmi); label asli dataset memakai >= 7",
+    "rows_clean": 4453,
+    "class_balance": {"NO": 2360, "YES": 2093},
+    "excluded": "1.054 baris balita (instrumen Q-CHAT-10, label rusak); 568 duplikat"
+  },
+  "evaluation": {
+    "test_set": {"accuracy": 1.0, "sensitivity": 1.0, "specificity": 1.0, "roc_auc": 1.0, "cv5_f1": 0.9988},
+    "hybrid_vs_official_rule": "konsisten 100% (hasil diambil dari aturan)",
+    "model_prob_range_by_score": {"5": [0.083, 0.593], "6": [0.623, 0.952]}
+  }
+}

@@ -1,0 +1,12 @@
+# rahasia dan data runtime
+api_key.txt
+data/
+
+# lingkungan Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# data mentah dan hasil latih ulang (lihat scripts/latih_model.py)
+data_raw/
+output/

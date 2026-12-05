@@ -1,0 +1,33 @@
+{
+  "_catatan": "Persona fiktif untuk demo. Jawaban disusun agar tiap persona jatuh di satu kategori hasil. Diuji oleh demo/uji_demo.php.",
+  "persona": [
+    {
+      "id": "alya", "nama": "Alya", "umur": 6, "sex": "f", "jaundice": "no", "family": "no",
+      "cerita": "Anak ceria, mudah berteman, suka main pura-pura.",
+      "harapan": {"aturan": "NO", "risiko": "rendah", "judul": "Tidak Terindikasi"},
+      "jawaban": ["agak_tidak_setuju","sangat_setuju","agak_setuju","sangat_setuju","sangat_tidak_setuju",
+                  "agak_setuju","agak_tidak_setuju","sangat_setuju","agak_tidak_setuju","agak_setuju"]
+    },
+    {
+      "id": "bima", "nama": "Bima", "umur": 7, "sex": "m", "jaundice": "no", "family": "no",
+      "cerita": "Pemalu, kadang bingung saat mengobrol dengan teman sebaya.",
+      "harapan": {"aturan": "NO", "risiko": "sedang", "judul": "Perlu Dipantau"},
+      "jawaban": ["agak_tidak_setuju","agak_setuju","agak_setuju","sangat_setuju","agak_setuju",
+                  "agak_tidak_setuju","agak_setuju","agak_tidak_setuju","agak_tidak_setuju","agak_tidak_setuju"]
+    },
+    {
+      "id": "dimas", "nama": "Dimas", "umur": 13, "sex": "m", "jaundice": "no", "family": "no",
+      "cerita": "Remaja yang sulit mengikuti obrolan kelompok dan jarang punya teman baru.",
+      "harapan": {"aturan": "YES", "risiko": "sedang", "judul": "Perlu Evaluasi Lanjutan (Indikasi Sedang)"},
+      "jawaban": ["agak_tidak_setuju","agak_tidak_setuju","sangat_tidak_setuju","agak_setuju","agak_setuju",
+                  "agak_setuju","agak_tidak_setuju","agak_tidak_setuju","agak_tidak_setuju","sangat_setuju"]
+    },
+    {
+      "id": "arka", "nama": "Arka", "umur": 7, "sex": "m", "jaundice": "no", "family": "no",
+      "cerita": "Sulit berpindah kegiatan, jarang bermain bersama, sulit membaca ekspresi orang.",
+      "harapan": {"aturan": "YES", "risiko": "tinggi", "judul": "Perlu Evaluasi Lanjutan (Indikasi Tinggi)"},
+      "jawaban": ["agak_tidak_setuju","agak_setuju","sangat_tidak_setuju","sangat_tidak_setuju","sangat_setuju",
+                  "sangat_tidak_setuju","agak_setuju","agak_tidak_setuju","sangat_tidak_setuju","sangat_setuju"]
+    }
+  ]
+}
