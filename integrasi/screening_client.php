@@ -5,6 +5,7 @@
  *   asd_kuesioner($umur)       -> pertanyaan + pilihan jawaban untuk ditampilkan
  *   asd_screening($responden)  -> skor, tingkat risiko, hasil
  *
+ * Alamat API dibaca dari variabel lingkungan ASD_API_URL (bawaan http://127.0.0.1:8013).
  * Kunci akses dibaca dari variabel lingkungan ASD_API_KEY, atau dari ../api_key.txt
  * (dibuat otomatis oleh API saat pertama dijalankan).
  *
@@ -12,7 +13,9 @@
  *   C:\xampp\php\php.exe integrasi\screening_client.php
  */
 
-const ASD_API_URL = 'http://127.0.0.1:8013';
+// Alamat API. Atur lewat variabel lingkungan ASD_API_URL bila API berjalan di laptop/server lain,
+// misalnya http://192.168.1.10:8013. Bawaan: API di komputer yang sama.
+define('ASD_API_URL', rtrim(getenv('ASD_API_URL') ?: 'http://127.0.0.1:8013', '/'));
 
 function asd_api_key(): string
 {

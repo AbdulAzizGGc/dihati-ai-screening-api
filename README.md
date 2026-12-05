@@ -84,7 +84,8 @@ Kesalahan: 401 (kunci salah/tidak ada), 404 (kuesioner versi itu belum ada), 413
 ## Memasang di sistem DIHATI (PHP)
 1. Jalankan API: klik 2x `jalankan_api.bat` (pertama kali memasang paket Python, butuh internet).
 2. Salin `integrasi/screening_client.php` ke sistem; atur kunci lewat variabel lingkungan `ASD_API_KEY`
-   (atau ubah `asd_api_key()`). Kunci **tidak boleh** dikirim ke browser.
+   (atau ubah `asd_api_key()`). Kunci **tidak boleh** dikirim ke browser. Bila API berjalan di
+   komputer lain, atur `ASD_API_URL` (lihat "Berbagi ke tim").
 3. Panggil dari sisi server:
 ```php
 $k = asd_kuesioner(7);            // tampilkan $k['data']['pertanyaan'] dan $k['data']['pilihan']
@@ -94,6 +95,33 @@ $h = asd_screening([              // setelah orang tua menjawab
 ]);
 if ($h['ok']) { $hasil = $h['data']; } else { $pesan = $h['error']; }
 ```
+
+## Berbagi ke tim
+Semua pengaturan lewat variabel lingkungan; tanpa pengaturan, API dan klien memakai `127.0.0.1:8013`.
+
+| Variabel | Dipakai oleh | Bawaan | Contoh |
+|---|---|---|---|
+| `ASD_API_HOST` | `jalankan_api.bat` | `127.0.0.1` (hanya komputer ini) | `0.0.0.0` (bisa diakses satu WiFi) |
+| `ASD_API_PORT` | `jalankan_api.bat` | `8013` | `8020` |
+| `ASD_API_URL` | `integrasi/screening_client.php` | `http://127.0.0.1:8013` | `http://192.168.1.10:8013` |
+| `ASD_API_KEY` | API dan klien PHP | isi `api_key.txt` | kunci dari pemilik API |
+
+**Setiap anggota menjalankan API sendiri (disarankan):** clone repo, klik 2x `jalankan_api.bat`.
+Kunci dibuat otomatis per laptop, tidak ada yang perlu dibagikan.
+
+**Satu API dipakai bersama di satu WiFi:**
+1. Pemilik API: cari IP laptop dengan `ipconfig`, lalu di PowerShell dari folder repo:
+   ```powershell
+   $env:ASD_API_HOST = '0.0.0.0'; .\jalankan_api.bat
+   ```
+   Izinkan Windows Firewall hanya untuk **Private network**.
+2. Laptop teman (yang menjalankan sistem DIHATI), sebelum menyalakan server PHP:
+   ```powershell
+   $env:ASD_API_URL = 'http://192.168.1.10:8013'; $env:ASD_API_KEY = '<kunci dari pemilik API>'
+   ```
+3. Kunci API dikirim lewat chat pribadi, **bukan** grup, repo, atau slide.
+
+Selesai dipakai: tutup jendela API. Untuk mengganti kunci, hapus `api_key.txt` lalu jalankan ulang API.
 
 ## Penguji (bukti model bekerja)
 | Penguji | Cara menjalankan | Yang dibuktikan |
