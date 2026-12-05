@@ -11,12 +11,108 @@ Sistem DIHATI (PHP)                      API AD-13 (Python)
   └─ POST /screening          ───────►   skor AQ-10 + aturan resmi + XGBoost → hasil & tingkat risiko
 ```
 
+## Cara memakai API (langkah demi langkah)
+
+### Langkah 1 — Siapkan kebutuhan
+| Kebutuhan | Untuk | Catatan |
+|---|---|---|
+| Windows + **Python 3.12 atau lebih baru** | Menjalankan API | Saat instal Python, centang **Add python.exe to PATH**. Diuji dengan Python 3.15 |
+| Git | Mengambil kode | |
+| XAMPP (PHP 8.2) | Klien PHP dan halaman uji | Tidak wajib bila hanya memanggil API dari PowerShell |
+| Internet | Pemasangan paket pertama kali | Setelah itu API berjalan tanpa internet |
+
+### Langkah 2 — Ambil kode
+```powershell
+git clone https://github.com/AbdulAzizGGc/dihati-ai-screening-api.git
+```
+```powershell
+cd dihati-ai-screening-api
+```
+
+### Langkah 3 — Jalankan API
+Klik 2x `jalankan_api.bat`, atau dari PowerShell:
+```powershell
+.\jalankan_api.bat
+```
+Pertama kali, file ini membuat `.venv` dan memasang paket (1–3 menit). API siap bila muncul
+`Uvicorn running on http://127.0.0.1:8013`. **Biarkan jendela ini terbuka** selama API dipakai.
+
+### Langkah 4 — Pastikan API hidup
+Buka PowerShell baru di folder yang sama:
+```powershell
+Invoke-RestMethod http://127.0.0.1:8013/health
+```
+Hasil yang benar: `status: ok`, `versi_model: v1.1`.
+
+### Langkah 5 — Ambil kunci API dan coba endpoint
+Kunci dibuat otomatis di `api_key.txt` saat API pertama dijalankan. Kunci ini **rahasia**: jangan
+di-commit, jangan dikirim ke browser, jangan dibagikan di grup.
+```powershell
+$key = (Get-Content .\api_key.txt).Trim()
+```
+Ambil pertanyaan untuk anak umur 7 tahun (hasil: versi `anak`, 10 pertanyaan, 4 pilihan jawaban):
+```powershell
+Invoke-RestMethod "http://127.0.0.1:8013/kuesioner?umur=7" -Headers @{ "X-API-Key" = $key }
+```
+Kirim jawaban dan terima hasil skrining (contoh ini menghasilkan skor 8/10, risiko `tinggi`):
+```powershell
+$body = @{
+  persetujuan = $true; Age = 7; Sex = "m"; Jaundice = "no"; Family_ASD = "no"; id_responden = "UJI-01"
+  jawaban = @("agak_tidak_setuju","agak_setuju","sangat_tidak_setuju","sangat_tidak_setuju","sangat_setuju",
+              "sangat_tidak_setuju","agak_setuju","agak_tidak_setuju","sangat_tidak_setuju","sangat_setuju")
+} | ConvertTo-Json
+Invoke-RestMethod http://127.0.0.1:8013/screening -Method Post -ContentType "application/json" -Headers @{ "X-API-Key" = $key } -Body $body
+```
+Cara lain tanpa mengetik perintah: buka http://127.0.0.1:8013/docs, pilih endpoint, klik
+**Try it out**, isi kolom `x-api-key` dengan kunci, lalu **Execute**.
+
+### Langkah 6 — Panggil dari sistem PHP (DIHATI)
+1. Salin `integrasi/screening_client.php` ke sistem DIHATI.
+2. Panggil **dari sisi server** (bukan JavaScript browser), contoh lengkap di `integrasi/contoh_pemakaian.php`:
+```php
+require __DIR__ . '/screening_client.php';
+
+$k = asd_kuesioner(7);                   // 1. tampilkan $k['data']['pertanyaan'] + $k['data']['pilihan']
+$h = asd_screening([                     // 2. kirim 10 jawaban orang tua
+    'persetujuan' => true, 'Age' => 7, 'Sex' => 'm', 'Jaundice' => 'no', 'Family_ASD' => 'no',
+    'jawaban' => $jawaban, 'id_responden' => 'ANAK-0001',   // kode, bukan nama
+]);
+if ($h['ok']) { $hasil = $h['data']; }   // 3. tampilkan skor, tingkat_risiko, hasil, catatan
+else          { $pesan = $h['error']; }
+```
+3. Coba dari terminal:
+```powershell
+C:\xampp\php\php.exe integrasi\contoh_pemakaian.php
+```
+Baris terakhir yang benar: `Skor 8/10, risiko tinggi: Indikasi ASD - rujuk ke profesional`.
+4. Bila API berjalan di komputer lain, atur `ASD_API_URL` dan `ASD_API_KEY` (lihat "Berbagi ke tim").
+
+### Langkah 7 — Pastikan semuanya benar (opsional)
+```powershell
+.\jalankan_tes.bat
+```
+Hasil yang benar: `23 passed`. Untuk melihat alur orang tua di browser, jalankan juga
+`jalankan_penguji_web.bat` lalu buka http://127.0.0.1:8014 (mode demo: `/?demo=1`).
+
+### Bila ada masalah
+| Gejala | Penyebab | Solusi |
+|---|---|---|
+| `Python tidak ditemukan` | Python belum terpasang / tidak di PATH | Pasang Python 3.12+, centang *Add to PATH*, buka ulang PowerShell |
+| `Gagal install paket` | Internet putus / Python terlalu lama | Periksa internet dan versi Python, hapus folder `.venv`, jalankan ulang |
+| `401 X-API-Key tidak ada atau salah` | Kunci salah atau beda laptop | Pakai isi `api_key.txt` dari laptop yang menjalankan API |
+| `422 Persetujuan responden wajib` | `persetujuan` tidak `true` | Minta persetujuan orang tua, kirim `persetujuan: true` |
+| `422 Umur ... di luar cakupan` | Umur di bawah 4 | Skrining balita belum tersedia |
+| `404 Kuesioner versi 'dewasa' belum tersedia` | Umur 16+ | Asisten orang tua hanya untuk 4–15 tahun |
+| `Layanan AI tidak bisa dihubungi` | API belum jalan / alamat salah | Jalankan `jalankan_api.bat`, periksa `ASD_API_URL` |
+| Port 8013 sudah dipakai | Program lain di port itu | `$env:ASD_API_PORT = '8020'; .\jalankan_api.bat` dan atur `ASD_API_URL` |
+| Perintah Python diam tanpa pesan | Layanan WMI Windows macet | Sudah ditangani otomatis; lihat "Catatan Windows" |
+
 ## Struktur repo
 | Bagian | Isi | Peran |
 |---|---|---|
 | **Inti AI (produk AD-13)** | `api.py`, `screening_core.py`, `model/`, `requirements.txt`, `jalankan_api.bat` | Layanan yang dipanggil sistem |
 | **Konfigurasi AI** | `model/ai_config.json`, `model/kuesioner.json`, `model/asd_xgb_model_v11.json` | Semua nilai keputusan, teks pertanyaan, dan model |
-| **Integrasi** | `integrasi/screening_client.php` | Fungsi PHP yang disalin ke sistem DIHATI |
+| **Integrasi** | `integrasi/screening_client.php`, `integrasi/contoh_pemakaian.php` | Fungsi PHP yang disalin ke sistem DIHATI + contoh pemakaian |
 | **Pelatihan** | `scripts/latih_model.py` | Validasi data + melatih ulang model |
 | **Penguji** | `tests/`, `penguji/` | Hanya untuk membuktikan model bekerja sebagai skrining AI; tidak dipasang ke sistem |
 
@@ -80,21 +176,6 @@ Alamat bawaan `http://127.0.0.1:8013`, dokumentasi interaktif di `/docs`. Semua 
 ```
 Kesalahan: 401 (kunci salah/tidak ada), 404 (kuesioner versi itu belum ada), 413 (batch > 500),
 422 (input tidak valid, umur di luar cakupan, tanpa persetujuan).
-
-## Memasang di sistem DIHATI (PHP)
-1. Jalankan API: klik 2x `jalankan_api.bat` (pertama kali memasang paket Python, butuh internet).
-2. Salin `integrasi/screening_client.php` ke sistem; atur kunci lewat variabel lingkungan `ASD_API_KEY`
-   (atau ubah `asd_api_key()`). Kunci **tidak boleh** dikirim ke browser. Bila API berjalan di
-   komputer lain, atur `ASD_API_URL` (lihat "Berbagi ke tim").
-3. Panggil dari sisi server:
-```php
-$k = asd_kuesioner(7);            // tampilkan $k['data']['pertanyaan'] dan $k['data']['pilihan']
-$h = asd_screening([              // setelah orang tua menjawab
-    'persetujuan' => true, 'Age' => 7, 'Sex' => 'm', 'Jaundice' => 'no', 'Family_ASD' => 'no',
-    'jawaban' => $jawaban10, 'id_responden' => $kodeTanpaNama,
-]);
-if ($h['ok']) { $hasil = $h['data']; } else { $pesan = $h['error']; }
-```
 
 ## Berbagi ke tim
 Semua pengaturan lewat variabel lingkungan; tanpa pengaturan, API dan klien memakai `127.0.0.1:8013`.
